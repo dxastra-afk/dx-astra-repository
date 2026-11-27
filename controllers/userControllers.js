@@ -31,3 +31,15 @@ export const createAllUsers =  async (req, res) => {
         })
     }
 }
+
+export const getAllUsers = async (req, res) => {
+    try {
+        const users = await user.find().select("-password")
+        res.status(200).json({
+            message: "users retrieved successfully",
+            data: users
+        })
+    } catch(error) {
+        message: error.message
+    }
+}
