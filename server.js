@@ -2,9 +2,10 @@ import express from "express"
 import "dotenv/config"
 import route from "./routes/userRoutes.js"
 import mongoose from "mongoose"
+import cors from "cors"
 const app = express()
 app.use(express.json())
-
+app.use(cors())
 app.use("/api/users", route)
 
 mongoose.connect(process.env.MONGODB_URI)
